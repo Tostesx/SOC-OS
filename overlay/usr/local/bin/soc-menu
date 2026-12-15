@@ -5,6 +5,11 @@ SOC_HOME="${HOME}/.soc"
 SOC_LOG="${SOC_HOME}/log"
 mkdir -p "$SOC_HOME"
 
+if [[ $TERM == linux ]]; then
+    printf '\e]P700ff00'   # cor 7 (texto padrão) -> #00ff00
+    printf '\e]P200ff00'   # cor 2 (o verde do $FG) -> #00ff00
+fi
+
 RST=$'\e[0m'; FG=$'\e[32m'; DIM=$'\e[2m'; HL=$'\e[7m'
 
 log() { printf '[%s] %s\n' "$(date -Iseconds)" "$*" >> "$SOC_LOG"; }
@@ -123,6 +128,7 @@ web() {
 internet() {
     while true; do
         clear
+        printf '\e]P700ff00'
         echo "── INTERNET ──"
         nmcli -t -f DEVICE,TYPE,STATE,CONNECTION device 2>/dev/null | sed 's/^/    /'
         echo
